@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>app.tls.local — Sign in</title>
+  <style>
+    body { font-family: sans-serif; margin: 3em auto; max-width: 360px; }
+    input { width: 100%; padding: 8px; margin: 4px 0 12px; box-sizing: border-box; }
+    button { padding: 10px 16px; }
+  </style>
+</head>
+<body>
+  <h1>Sign in to app.tls.local</h1>
+  <p style="color:#888">This is the <em>attacker's</em> fake login page,
+     styled to look like the real app.</p>
+  <form method="POST" action="/login">
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" autocomplete="off">
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password">
+    <button type="submit">Sign in</button>
+  </form>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# kind cluster configuration for the TLS lab.
+# - control-plane node labelled "ingress-ready" so ingress-nginx can run on it.
+# - host ports 80/443 mapped onto the node so we reach the ingress via localhost.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: tls-lab
+nodes:
+- role: control-plane
+  kubeadmConfigPatches:
+  - |
+    apiVersion: kubeadm.k8s.io/v1beta3
+    kind: InitConfiguration
+    nodeRegistration:
+      kubeletExtraArgs:
+        node-labels: "ingress-ready=true"
+  extraPortMappings:
+  - containerPort: 80
+    hostPort: 80
+    protocol: TCP
+  - containerPort: 443
+    hostPort: 443
+    protocol: TCP

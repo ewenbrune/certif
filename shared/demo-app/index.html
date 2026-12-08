@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TLS Lab — Demo App</title>
+  <style>
+    body { font-family: sans-serif; margin: 3em; }
+    code  { background: #f0f0f0; padding: 2px 4px; border-radius: 3px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 10px;
+             color: #fff; font-size: 12px; }
+    .badge-plain     { background: #d9534f; }
+    .badge-self      { background: #f0ad4e; }
+    .badge-ca        { background: #5cb85c; }
+  </style>
+</head>
+<body>
+  <h1>Hello from the TLS Lab demo app</h1>
+  <p>This page is served by <strong>nginx</strong> running inside the
+     <code>kind</code> cluster, in namespace <code>default</code>.</p>
+  <p>Depending on which lab is active, this app is reachable over:</p>
+  <ul>
+    <li><span class="badge badge-plain">lab 01</span> plain HTTP — no TLS at all</li>
+    <li><span class="badge badge-self">lab 02</span> HTTPS with a self-signed certificate</li>
+    <li><span class="badge badge-ca">lab 03</span> HTTPS with a CA-signed certificate</li>
+  </ul>
+</body>
+</html>

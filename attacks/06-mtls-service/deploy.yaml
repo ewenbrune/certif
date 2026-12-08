@@ -1,0 +1,101 @@
+# Attack C — mutual TLS between two in-cluster services.
+# The server (nginx) REQUIRES a client certificate signed by a CA it trusts
+# (ssl_verify_client on). The client stores valid + forged client certs.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mtls-server
+  namespace: default
+data:
+  mtls.conf: |
+    server {
+        listen 8443 ssl;
+        server_name _;
+        ssl_certificate         /etc/nginx/tls/server.pem;
+        ssl_certificate_key     /etc/nginx/tls/server.key;
+        ssl_client_certificate  /etc/nginx/tls/client-ca.pem;
+        ssl_verify_client       on;
+        root /usr/share/nginx/html;
+        index index.html;
+    }
+  index.html: |
+    <h1>mTLS protected service</h1>
+    <p>You presented a client certificate trusted by this server.</p>
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mtls-server
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mtls-server
+  template:
+    metadata:
+      labels:
+        app: mtls-server
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:alpine
+        ports:
+        - containerPort: 8443
+        volumeMounts:
+        - name: tls
+          mountPath: /etc/nginx/tls
+          readOnly: true
+        - name: conf
+          mountPath: /etc/nginx/conf.d/mtls.conf
+          subPath: mtls.conf
+        - name: conf
+          mountPath: /usr/share/nginx/html/index.html
+          subPath: index.html
+      volumes:
+      - name: tls
+        secret:
+          secretName: mtls
+      - name: conf
+        configMap:
+          name: mtls-server
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mtls-server
+  namespace: default
+spec:
+  selector:
+    app: mtls-server
+  ports:
+  - port: 8443
+    targetPort: 8443
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mtls-client
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mtls-client
+  template:
+    metadata:
+      labels:
+        app: mtls-client
+    spec:
+      containers:
+      - name: curl
+        image: curlimages/curl:latest
+        command: ["/bin/sh", "-c", "sleep infinity"]
+        volumeMounts:
+        - name: keys
+          mountPath: /certs
+          readOnly: true
+      volumes:
+      - name: keys
+        secret:
+          secretName: mtls
