@@ -14,6 +14,7 @@ local Kubernetes cluster. Runs entirely on your machine (Ubuntu 24.04 + Docker)
 | [`attacks/04-https-mitm`](attacks/04-https-mitm)             | Rogue-CA HTTPS interception          | A padlock is worthless without the right CA |
 | [`attacks/05-dns-credential-capture`](attacks/05-dns-credential-capture) | DNS poisoning + credential capture   | The full kill chain |
 | [`attacks/06-mtls-service`](attacks/06-mtls-service)         | mTLS / service impersonation         | Server-side client verification |
+| [`attacks/07-verify-disabled`](attacks/07-verify-disabled)   | TLS verification disabled (non-browser client) | A client that skips cert checks gets read with **no CA installed** |
 
 ## Prerequisites
 - Docker (already running)
